@@ -11,6 +11,10 @@ Six scenes, 45 to 57 seconds in total (about 125 to 145 spoken words):
 5. **Practical example**: a real command, config or numbers in a terminal.
 6. **Ending**: the idea in one line, then "Follow for the next DevOps episode!"
 
+For a troubleshooting topic (seasons 13 to 17) use: the error on screen, what it means, how to find the cause, the fix, a real terminal example, how to prevent it. In topics, `→` separates the cause or check from the fix; never read it aloud. Say what a risky command does (delete, prune, force) before showing it.
+
+For season 18, look up the current state (versions, dates, stable or beta) before writing: these topics change. If the topic line is out of date, teach what is true now.
+
 Facts must be right. Say "can" where it depends on configuration. Check commands and config against official docs where you can reach them; leave out any figure, price or limit you cannot confirm. Do not copy brand logos.
 
 ## 2. Write `episodes/<NNN-slug>/`

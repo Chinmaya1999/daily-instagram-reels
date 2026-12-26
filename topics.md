@@ -206,3 +206,115 @@
 198. FinOps architecture: the hidden cost of cross-zone traffic
 199. Design a video streaming platform: upload, encode, CDN, play
 200. Design a UPI-style payment system: idempotency, ledger and reconciliation
+
+## Season 13: Linux and server issues
+201. Disk 100% full: find it with `df -h` and `du -xsh /*` → clear old logs, set up logrotate
+202. Disk full but no big files: a deleted file is still held open → `lsof +L1`, restart that process
+203. "No space left" with free space: inodes are used up → `df -i`, remove the millions of tiny files
+204. CPU at 100%: `top`, then `pidstat` → find the process, check recent deploys, then fix or scale
+205. High load, low CPU: processes are waiting on disk → check `iostat -x` and `vmstat`
+206. OOM killer: Linux killed your app → confirm with `dmesg -T`, fix the leak or resize
+207. Too many open files: check `ulimit -n` → fix leaked connections, raise `LimitNOFILE`
+208. Zombie processes: the parent never collected its children → fix or restart the parent
+209. SSH "Permission denied (publickey)": check user, key and file permissions → `ssh -v`
+210. Locked out of a cloud VM: use Session Manager or the serial console, or attach its disk to another VM
+211. Service won't start: `systemctl status`, then `journalctl -u name -xe`
+212. Port already in use: `ss -ltnp` → stop the old process or change the port
+213. Cron job didn't run: cron has a minimal PATH → use full paths and log the output
+214. Server clock is wrong: breaks tokens and TLS → check `chronyc tracking`
+215. Server won't boot after an fstab edit: fix it from rescue mode → use `nofail` for extra disks
+
+## Season 14: Network and web issues
+216. 502 Bad Gateway: the proxy got a bad or no response → check the app is up and the port is right
+217. 503 Service Unavailable: often no healthy backends → check the health checks
+218. 504 Gateway Timeout: the backend is too slow → find the slow query or call before raising timeouts
+219. Connection refused vs timed out: nothing listening vs packets dropped, often by a firewall
+220. DNS change not visible: old answers are cached → lower the TTL before the change, verify with `dig`
+221. Expired TLS certificate: renew it → automate renewal and alert 30 days ahead
+222. Works in browser, fails in curl: the intermediate certificate is missing → serve the full chain
+223. CORS error: a browser rule → allow the exact origin on the server
+224. Too many redirects: proxy and app disagree about HTTPS → check `X-Forwarded-Proto`
+225. Random 502s behind a load balancer: the app closes idle connections first → set its keep-alive longer than the load balancer's
+226. Ephemeral port exhaustion: too many new connections → reuse them with pooling
+227. Small requests work, large ones hang: MTU mismatch → test with `ping -M do -s`
+228. 413 Payload Too Large: raise `client_max_body_size` in Nginx
+229. 429 Too Many Requests: honour `Retry-After`, cache responses, request a higher quota
+230. Using `tcpdump`: prove whether the packet arrived
+
+## Season 15: Docker and Kubernetes issues
+231. Container exits immediately: its main process ended → check `docker logs` and the CMD
+232. Exit codes 1, 137, 143: app error, SIGKILL (often memory), SIGTERM
+233. App ignores shutdown: PID 1 isn't getting signals → use exec-form CMD or an init
+234. "exec format error": ARM image on an x86 server → build multi-architecture images
+235. Docker filled the disk: `docker system df` → prune carefully, limit log size
+236. ImagePullBackOff: wrong tag, missing credentials or registry limits → `kubectl describe pod`
+237. Pod stuck in Pending: no resources, a taint or an unbound volume → read the events
+238. OOMKilled pod: compare usage with the limit → fix the leak or raise the limit
+239. CPU throttling: slow app, normal-looking CPU → check throttling metrics, adjust limits
+240. CreateContainerConfigError: usually a missing ConfigMap, Secret or key
+241. Service has no endpoints: its selector doesn't match the pod labels, or the pods aren't ready
+242. Pod stuck in Terminating: check finalizers and the node → force-delete only as a last resort
+243. Namespace stuck in Terminating: leftover resources or a broken API service → find and fix it
+244. Node NotReady: check kubelet, disk, memory and network
+245. Evicted pods: the node ran low on disk or memory → set requests and clean up
+246. DNS slow inside pods: `ndots:5` causes extra lookups → use full names, NodeLocal DNSCache
+247. Volume Multi-Attach error: the disk is still attached to the old node → confirm that node is really down
+248. ConfigMap changed, app didn't: environment variables load only at start → `kubectl rollout restart`
+249. Errors during every deploy: traffic reaches closing pods → add a `preStop` delay and graceful shutdown
+250. `kubectl debug`: troubleshoot a container that has no shell
+
+## Season 16: CI/CD, Terraform and cloud issues
+251. Pipeline suddenly fails: compare with the last green run → pin your versions
+252. Flaky tests: track them, fix the timing or shared data, don't just rerun
+253. Slow pipeline: cache dependencies, run jobs in parallel
+254. Secret pushed to Git: revoke it first, then clean the history
+255. Secret printed in CI logs: rotate it, delete the logs, mask the value
+256. Bad release in production: roll back first, investigate later
+257. Terraform state lock stuck: confirm nobody is running it → `force-unlock`
+258. Terraform wants to destroy your database: read the plan → use `prevent_destroy` and `moved` blocks
+259. Resource created by hand: bring it in with an `import` block
+260. Terraform dependency cycle: two resources need each other → split out the link between them
+261. AWS AccessDenied: check the identity with `aws sts get-caller-identity`, then every policy layer
+262. S3 403 error: check IAM, bucket policy, Block Public Access and KMS permissions
+263. EC2 can't reach the internet: check route, public IP or NAT, security group, NACL
+264. EC2 status check failed: system check is AWS's side, instance check is usually yours
+265. Lambda timeout: check downstream calls and VPC routing before raising the limit
+266. Lambda cold start: smaller package, or provisioned concurrency
+267. Service quota reached: scaling silently stops → monitor quotas, ask for increases early
+268. Subnet ran out of IPs: add subnets or a secondary CIDR → plan larger ranges
+
+## Season 17: Database and on-call issues
+269. Too many database connections: use a pooler such as PgBouncer
+270. Slow query: read `EXPLAIN ANALYZE` → add the right index
+271. Deadlocks: lock rows in the same order, retry the failed transaction
+272. A migration locked the table: set `lock_timeout`, build indexes concurrently
+273. Table deleted by mistake: stop writes → point-in-time restore to a new database
+274. Backup that won't restore: test restores on a schedule
+275. Redis out of memory: set TTLs and an eviction policy
+276. Kafka consumer lag: speed up processing, add consumers up to the partition count
+277. First 15 minutes of an outage: assess impact, check recent changes, mitigate, communicate
+278. Severity levels: SEV1 vs SEV3, and who gets woken up
+279. Alert fatigue: delete every alert that needs no action
+280. "The site is slow": check client, network, app, then database
+
+## Season 18: New and important concepts
+281. Ingress-NGINX retirement: maintenance ended in 2026 → plan your migration
+282. Shorter TLS certificates: maximum life is falling in steps to 47 days by 2029
+283. In-place pod resize: change CPU and memory without recreating the pod
+284. Native sidecars: Kubernetes finally controls their start and stop order
+285. Dynamic Resource Allocation: a better way to request GPUs
+286. Ambient mesh: Istio without a sidecar in every pod
+287. ValidatingAdmissionPolicy: cluster rules in CEL, with no webhook
+288. EKS Pod Identity: simpler AWS access for pods
+289. Terraform S3 native locking: no DynamoDB table needed
+290. Terraform ephemeral values: keep secrets out of state
+291. OpenTofu vs Terraform: the fork, the licence and the differences
+292. OCI artifacts: registries that store more than images
+293. Distroless images: no shell, smaller attack surface
+294. Continuous profiling: see which function burns CPU in production
+295. OpenTelemetry Collector: one pipeline for all telemetry
+296. WebAssembly on the server: tiny, fast-starting workloads
+297. MCP: a standard way to connect AI agents to tools
+298. AI agents in operations: start read-only, require approval for changes
+299. LLM observability: track tokens, cost, latency and quality
+300. GreenOps: measure and cut cloud carbon
