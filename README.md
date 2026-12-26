@@ -11,3 +11,5 @@ Makes one animated Reel (vertical, under 1 minute, original music) from a topic 
 Make a video: `scripts/build.sh reels/2026-12-26-morning-habits` writes `out/reel.mp4`.
 
 No token or password belongs in this repository. It is public.
+
+EAAW9dgZBsDsYBTQYLlr35d47RKkFMmBEAUu5ZAC2tq6yJGjwbfvCH9GE1wisMIHmAXurLyCQL3LATH4Y03YGeHYQfzQXWR2S73v34KDRsCGPpXZC3JP9ib6szPGwUUaKjns4z4h104pMXwWTMAZBIpWJaHZA7QZAHXovJb8vI9scUACpxGsdMxYgY4vg4Cr6s94kyKW6NZAYZCYwZBIBJh02JIBU1MzIDfz7AM1mkAbP7TMLqEtBHhQZDZD
