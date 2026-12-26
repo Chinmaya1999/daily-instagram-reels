@@ -1,0 +1,8 @@
+EPISODE 20: BRANCH, MERGE, PULL REQUEST – WORK WITHOUT BREAKING THINGS
+
+A branch lets you build a change away from main. A pull request lets your team review and test it before the merge. If two branches change the same lines, Git asks you to resolve the conflict first.
+
+How many approvals does your team need before a merge? 👇
+Save this for later and follow for the next episode.
+
+#DevOps #AWS #CloudComputing #Linux #Docker #Kubernetes #DevOpsEngineer #CloudEngineer #TechEducation

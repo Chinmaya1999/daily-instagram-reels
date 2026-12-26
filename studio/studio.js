@@ -101,6 +101,24 @@ export function tray(color=COL.cyan,{p,w=2.4,d=1.1,s=1}={}){const g=new THREE.Gr
  for(const x of[-w/2,w/2])g.add(at(box(.07,.44,d,.03,metal('#22335f')),[x,.18]));g.scale.setScalar(s);return at(g,p)}
 // One commit in a history: a glowing ring with a core
 export function commit(color=COL.green,{p,s=1}={}){const g=new THREE.Group();g.add(new THREE.Mesh(new THREE.TorusGeometry(.32,.055,12,40),glowMat(color,1.7)),new THREE.Mesh(new THREE.SphereGeometry(.18,24,18),new THREE.MeshStandardMaterial({color,metalness:.3,roughness:.3,emissive:color,emissiveIntensity:.5})));g.scale.setScalar(s);return at(g,p)}
+// ---------- roads and vehicles ----------
+// A car that lies in the x-y plane: it drives towards +y and its roof points to +z. car.userData.side() turns it to drive along +x, seen from the side.
+export function car(color=COL.cyan,{p,s=1}={}){const g=new THREE.Group(),m=new THREE.MeshStandardMaterial({color,metalness:.2,roughness:.45,emissive:color,emissiveIntensity:.3});
+ g.add(at(box(.56,1.15,.24,.09,m),[0,0,.26]),at(box(.46,.56,.24,.08,metal('#0c1530',.2)),[0,-.06,.47]),at(box(.42,.44,.05,.02,m),[0,-.06,.6]));
+ for(const x of[-.18,.18])g.add(at(box(.12,.04,.08,.02,glowMat('#fff2c0',2)),[x,.575,.28]),at(box(.12,.04,.08,.02,glowMat(COL.red,1.8)),[x,-.575,.28]));
+ for(const x of[-.27,.27])for(const y of[-.35,.35]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.15,.15,.1,20),metal('#05080f',.7));w.rotation.z=1.5708;w.position.set(x,y,.15);g.add(w)}
+ g.userData.side=()=>{g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(0,0,1),V(1,0,0),V(0,1,0)));return g};g.scale.setScalar(s);return at(g,p)}
+// A flat road in the x-y plane along points [x,y]. userData.at(k) gives {p,angle} for a car; userData.grow(k) builds it from 0 to 1.
+export function road(pts,{w=1,color=COL.blue}={}){const g=new THREE.Group(),c=new THREE.CatmullRomCurve3(pts.map(p=>V(p[0],p[1],0)),false,'centripetal'),N=80,M=c.getSpacedPoints(N),T=M.map((_,i)=>c.getTangentAt(i/N));
+ const strip=(a,b,z,mat)=>{const v=[],ix=[];M.forEach((q,i)=>{const n=[-T[i].y,T[i].x];v.push(q.x+n[0]*a,q.y+n[1]*a,z,q.x+n[0]*b,q.y+n[1]*b,z);if(i<N)ix.push(i*2,i*2+1,i*2+2,i*2+1,i*2+3,i*2+2)});const o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.Float32BufferAttribute(v,3));o.setIndex(ix);o.computeVertexNormals();mat.side=2;const m=new THREE.Mesh(o,mat);g.add(m);return m};
+ const S=[strip(-w/2,w/2,0,new THREE.MeshBasicMaterial({color:'#16234a'})),strip(w/2-.05,w/2,.015,glowMat(color,1.5)),strip(-w/2,-w/2+.05,.015,glowMat(color,1.5))],D=[];
+ for(let i=3;i<N;i+=6){const d=box(.05,.2,.02,.008,glowMat(COL.white,.8));d.position.set(M[i].x,M[i].y,.02);d.rotation.z=Math.atan2(-T[i].x,T[i].y);g.add(d);D.push([d,i/N])}
+ g.userData.at=k=>{const q=c.getPointAt(clamp(k)),t=c.getTangentAt(clamp(k));return{p:[q.x,q.y,.02],angle:Math.atan2(-t.x,t.y)}};
+ g.userData.grow=k=>{S.forEach(m=>m.geometry.setDrawRange(0,Math.floor(clamp(k)*N)*6));D.forEach(([d,q])=>d.visible=q<k)};return g}
+export function cone(color=COL.orange,{p,s=1}={}){const g=new THREE.Group();g.add(at(box(.36,.36,.05,.02,glowMat(color,.8)),[0,0,.03]));[[.13,.09,.2,.15,color],[.09,.065,.12,.31,'#ffffff'],[.065,.02,.16,.45,color]].forEach(([a,b,h,z,c])=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(b,a,h,20),glowMat(c,.9));m.rotation.x=1.5708;m.position.z=z;g.add(m)});g.scale.setScalar(s);return at(g,p)}
+// A barrier across a road seen from the side. userData.open(k) lifts the arm.
+export function barrier({p,s=1,w=1.9}={}){const g=new THREE.Group(),a=new THREE.Group();g.add(at(box(.32,1.1,.32,.05,metal('#2b3f73')),[0,.55]));a.position.set(0,.92,.22);for(let i=0;i<8;i++)a.add(at(box(w/8,.14,.08,.015,glowMat(i%2?'#ffffff':COL.red,i%2?.9:1.2)),[-(i+.5)*w/8,0,0]));g.add(a);
+ const l=[COL.red,COL.green].map(c=>g.add(at(new THREE.Mesh(new THREE.SphereGeometry(.13,20,14),glowMat(c,2)),[0,1.24,0])).children.at(-1));g.userData.open=k=>{a.rotation.z=-k*1.35;l[0].visible=k<.05;l[1].visible=k>=.05};g.userData.open(0);g.scale.setScalar(s);return at(g,p)}
 export const glow=glowMat,roundBox=box,metalMat=metal,place=at;
 // ---------- show / hide ----------
 export const show=(o,k)=>{const s=pop(k);o.visible=s>.002;if(o.isSprite){const b=o.userData.b0??=o.scale.clone();o.scale.set(b.x*Math.max(.001,s),b.y*Math.max(.001,s),1);return}o.scale.setScalar(Math.max(.001,s*(o.userData.s0??=o.scale.x||1)))};

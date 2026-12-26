@@ -1,0 +1,7 @@
+{"episode":20,"voice":"am_michael","speed":1.1,"scenes":[
+ ["The whole team is changing the same code.","So why doesn't the live app break every day?"],
+ ["Because each person works on a branch.","Think of a side road next to the main road: you build there, while the main traffic keeps moving."],
+ ["You start a branch from main, and add your commits there.","When the work is ready, you merge it, and main gets your changes."],
+ ["Before the merge, teams usually open a pull request.","Teammates read the changes, automatic tests can run, and someone approves.","Your team decides which checks must pass."],
+ [{"text":"git switch -c creates a branch and moves you to it.","say":"git switch dash C creates a branch and moves you to it."},"Commit your work, push the branch, and open the pull request.","GitLab calls it a merge request."],
+ ["Remember: branch, review, then merge.","Follow for the next DevOps episode!"]]}
