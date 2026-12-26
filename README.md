@@ -1,1 +1,13 @@
-# daily-instagram-reels
+# Daily Instagram Reels
+
+Makes one animated Reel (vertical, under 1 minute, original music) from a topic list, checks it, and posts it with Instagram's official API.
+
+- `topics.md`: topics waiting to be made. The top one is next.
+- `posted.json`: what has been made, so no topic repeats.
+- `DAILY.md`: the steps for each day.
+- `lib/engine.js`: character, sky, text and transitions, shared by every Reel.
+- `reels/<date-slug>/`: one folder for each Reel (scenes, music settings, caption).
+
+Make a video: `scripts/build.sh reels/2026-12-26-morning-habits` writes `out/reel.mp4`.
+
+No token or password belongs in this repository. It is public.
