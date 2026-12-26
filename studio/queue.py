@@ -1,6 +1,6 @@
 """The episode queue, kept in queue.json. Dates are Bengaluru time.
   queue.py next               next episode to build, and how many are ready
-  queue.py ready <NNN> <url>  mark a built and uploaded episode as ready
+  queue.py ready <NNN> <mp4>  publish a built video on the "media" branch and mark it ready
   queue.py post               post the lowest ready episode (at most one a day, once each)
   queue.py post --dry-run     every check, without posting
 "post" needs IG_USER_ID. The access token is added by the environment's network proxy and is never stored here."""
@@ -28,14 +28,36 @@ def api(path,**post):
     except ValueError:raise RuntimeError('no answer from Instagram: '+(r.stderr or r.stdout)[:300])
     if 'error' in j:raise RuntimeError('Instagram: '+j['error'].get('message','error')[:300])
     return j
+def out(*a,**k):
+    c=subprocess.run(['git',*a],capture_output=True,text=True,**k)
+    if c.returncode:sys.exit('STOPPED: git '+a[0]+': '+c.stderr[-400:])
+    return c.stdout.strip()
+def media(n,f):
+    # "media" is one commit that holds only the videos still waiting, so the repository stays small
+    old=git('ls-remote','origin','refs/heads/media').stdout.split();keep={}
+    if old:
+        out('fetch','-q','--depth','1','origin','media')
+        for l in out('ls-tree','FETCH_HEAD').splitlines():
+            m,name=l.split('\t')
+            if int(name[:3]) in ready():keep[name]=l
+    keep[f'{n:03d}.mp4']=f"100644 blob {out('hash-object','-w',f)}\t{n:03d}.mp4"
+    c=out('commit-tree','-m','Videos waiting to be posted',out('mktree',input='\n'.join(keep.values())+'\n'))
+    out('push','-q',f"--force-with-lease=refs/heads/media:{old[0] if old else ''}",'origin',f'{c}:refs/heads/media')
+    repo=re.search(r'([\w.-]+/[\w.-]+?)(\.git)?$',out('remote','get-url','origin'))[1]
+    return f'https://raw.githubusercontent.com/{repo}/media/{n:03d}.mp4'
 cmd=sys.argv[1] if len(sys.argv)>1 else ''
 if cmd=='next':
     n=next((k for k in sorted(T) if str(k) not in Q),None)
     print(f'ready: {ready()}\nposted: {sum(v["status"]=="posted" for v in Q.values())}\nnext to build: {n}. {T[n]}' if n else f'ready: {ready()}\nALL EPISODES ARE BUILT')
 elif cmd=='ready':
-    n=int(sys.argv[2]);url=sys.argv[3]
+    n=int(sys.argv[2]);f=sys.argv[3]
     if n not in T or Q.get(str(n),{}).get('status') in('posting','posted','unclear'):sys.exit('STOPPED: unknown or already used episode')
-    if not glob.glob(f'episodes/{n:03d}-*/caption.txt') or not url.startswith('https://'):sys.exit('STOPPED: no caption or bad url')
+    if not glob.glob(f'episodes/{n:03d}-*/caption.txt') or not os.path.getsize(f):sys.exit('STOPPED: no caption or empty video')
+    url=media(n,f)
+    for w in(2,5,10,20,30):
+        time.sleep(w);h=subprocess.run(['curl','-sSIL','-m','30',url],capture_output=True,text=True).stdout.lower()
+        if f'content-length: {os.path.getsize(f)}' in h:break
+    else:sys.exit('STOPPED: the uploaded video cannot be read back from '+url)
     Q[str(n)]={'status':'ready','topic':T[n],'url':url};save();print('ready:',ready())
 elif cmd=='post':
     if TODAY<START and not DRY:sys.exit(f'NOTHING POSTED: posting starts on {START}')
