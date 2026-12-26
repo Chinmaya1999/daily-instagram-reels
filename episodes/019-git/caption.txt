@@ -1,0 +1,8 @@
+EPISODE 19: GIT – SAVE POINTS FOR YOUR CODE
+
+Every Git commit is a snapshot of your project. If a change breaks something, git revert adds a new commit that undoes it, and your history stays complete.
+
+What was the last commit you had to undo? 👇
+Save this for later and follow for the next episode.
+
+#DevOps #AWS #CloudComputing #Linux #Docker #Kubernetes #DevOpsEngineer #CloudEngineer #TechEducation

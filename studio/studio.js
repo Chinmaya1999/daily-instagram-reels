@@ -84,9 +84,26 @@ export function flow(pts,{color=COL.cyan,n=3,speed=.45,back=false,text=null,r=.0
  const ps=[];for(let i=0;i<n;i++){const q=new THREE.Group();q.add(new THREE.Mesh(new THREE.SphereGeometry(r,16,12),glowMat(color,3)));for(let j=1;j<5;j++){const k=new THREE.Mesh(new THREE.SphereGeometry(r*(1-j*.17),10,8),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.6-j*.12}));q.add(k)}
   if(text){const c=chip(text,color,{h:.4,mono:true,p:[0,.36,0]});c.userData.fixed=false;q.add(c)};g.add(q);ps.push(q)}
  g.userData.go=(t,on=1)=>{tube.material.opacity=.5*on;tube.geometry.setDrawRange(0,Math.floor(on*tube.geometry.index.count/3)*3);ps.forEach((q,i)=>{let k=((t*speed+i/n)%1+1)%1;q.visible=on>=1;const f=back?1-k:k,P0=c.getPoint(f);q.children.forEach((m,j)=>{if(m.isSprite){m.position.set(P0.x,P0.y+.36,P0.z+.1);m.material.opacity=Math.min(1,k*7)*(1-ramp(k,.6,.15))}else{const h=clamp(back?f+j*.018:f-j*.018);m.position.copy(c.getPoint(h))}})})};return g}
+// ---------- save points, files and history ----------
+// A flag on a pole; its foot is at the origin.
+export function flag(color=COL.green,{p,s=1}={}){const g=new THREE.Group();g.add(at(box(.07,1.3,.07,.03,metal('#8fa6d8',.3)),[0,.65]),at(box(.36,.08,.36,.03,metal('#2b3f73')),[0,.04]));
+ const c=new THREE.Group();c.position.set(.03,1.05,0);for(let i=0;i<6;i++)c.add(at(box(.13,.44,.04,.01,glowMat(color,1.1)),[.07+i*.12,0]));g.add(c);
+ g.userData.tick=t=>c.children.forEach((m,i)=>{m.position.z=Math.sin(t*5-i*.9)*.018*i;m.position.y=Math.sin(t*4-i*.8)*.008*i});g.scale.setScalar(s);return at(g,p)}
+export function floppy(color=COL.blue,{p,s=1}={}){const g=new THREE.Group();g.add(box(1.6,1.6,.16,.07,new THREE.MeshStandardMaterial({color,metalness:0,roughness:.85,emissive:color,emissiveIntensity:.25})));
+ g.add(at(box(.9,.52,.05,.03,new THREE.MeshStandardMaterial({color:'#7f93c4',roughness:.9})),[.05,.5,.09]),at(box(.2,.36,.03,.02,metal('#16223f')),[.3,.5,.12]),at(box(1.2,.72,.04,.03,new THREE.MeshStandardMaterial({color:'#aebde0',roughness:1})),[0,-.36,.09]));
+ for(let i=0;i<3;i++)g.add(at(box(i==2?.55:.92,.06,.02,.01,metal('#5f7fc4')),[i==2?-.185:0,-.16-i*.18,.12]));g.scale.setScalar(s);return at(g,p)}
+// A file: name on top, code lines below. mark = index of a changed line
+export const file=(name,color=COL.cyan,{p,w=1.25,h=1.5,mark=-1}={})=>screen(w,h,(g,W,H)=>{g.fillStyle='#0d1938';g.fillRect(0,0,W,H);let f=H*.15;g.font=`800 ${f}px IN`;while(g.measureText(name).width>W-36){f*=.95;g.font=`800 ${f}px IN`}g.fillStyle='#eaf1ff';g.textAlign='center';g.textBaseline='middle';g.fillText(name,W/2,H*.17);
+ for(let i=0;i<4;i++){rr(g,W*.12+(i%3)*W*.07,H*(.36+i*.15),W*[.6,.5,.42,.66][i],H*.065,8);g.fillStyle=i==mark?color:'#4a68ac';g.fill()}},{p,color});
+export function folder(color=COL.orange,{p,s=1}={}){const g=new THREE.Group(),m=k=>new THREE.MeshStandardMaterial({color,metalness:.2,roughness:.45,emissive:color,emissiveIntensity:k});
+ g.add(at(box(2,1.3,.08,.05,m(.12)),[0,0,-.2]),at(box(.8,.24,.08,.05,m(.12)),[-.55,.72,-.2]));const f=box(2,1.02,.08,.05,m(.28));f.position.set(0,-.14,.24);f.rotation.x=.16;g.add(f);g.scale.setScalar(s);return at(g,p)}
+export function tray(color=COL.cyan,{p,w=2.4,d=1.1,s=1}={}){const g=new THREE.Group();g.add(box(w,.1,d,.04,metal('#22335f')),at(box(w,.34,.07,.03,metal('#22335f')),[0,.14,d/2]),at(box(w,.6,.07,.03,metal('#22335f')),[0,.26,-d/2]),at(box(w,.04,.03,.01,glowMat(color,1.8)),[0,.32,d/2+.03]));
+ for(const x of[-w/2,w/2])g.add(at(box(.07,.44,d,.03,metal('#22335f')),[x,.18]));g.scale.setScalar(s);return at(g,p)}
+// One commit in a history: a glowing ring with a core
+export function commit(color=COL.green,{p,s=1}={}){const g=new THREE.Group();g.add(new THREE.Mesh(new THREE.TorusGeometry(.32,.055,12,40),glowMat(color,1.7)),new THREE.Mesh(new THREE.SphereGeometry(.18,24,18),new THREE.MeshStandardMaterial({color,metalness:.3,roughness:.3,emissive:color,emissiveIntensity:.5})));g.scale.setScalar(s);return at(g,p)}
 export const glow=glowMat,roundBox=box,metalMat=metal,place=at;
 // ---------- show / hide ----------
-export const show=(o,k)=>{const s=pop(k);o.visible=s>.002;o.scale.setScalar(Math.max(.001,s*(o.userData.s0??=o.scale.x||1)))};
+export const show=(o,k)=>{const s=pop(k);o.visible=s>.002;if(o.isSprite){const b=o.userData.b0??=o.scale.clone();o.scale.set(b.x*Math.max(.001,s),b.y*Math.max(.001,s),1);return}o.scale.setScalar(Math.max(.001,s*(o.userData.s0??=o.scale.x||1)))};
 // ---------- stage ----------
 export function start(EP,T,scale=1){const W=1080,H=1920,hud=document.getElementById('hud');
  const R=new THREE.WebGLRenderer({antialias:false,preserveDrawingBuffer:true});R.setPixelRatio(scale);R.setSize(W,H);R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.15;document.getElementById('gl').append(R.domElement);

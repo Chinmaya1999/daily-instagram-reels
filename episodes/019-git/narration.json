@@ -1,0 +1,7 @@
+{"episode":19,"voice":"am_michael","speed":1.1,"scenes":[
+ ["You changed one line, and now the whole app is broken.","How do you get back to the version that worked?"],
+ ["With Git.","Think of save points in a game: each commit is a snapshot of your project that you can return to."],
+ ["Saving takes two steps.","git add puts your changes in the staging area.","Then git commit stores them in the history, with a message that says what changed."],
+ ["You can see who changed what, and when.","You can compare two versions, line by line.","And a normal clone holds the full history, so you can commit even when you are offline."],
+ ["Say your last commit broke the login.","git log shows your save points.",{"text":"git revert HEAD adds a new commit that undoes the last one.","say":"git revert head adds a new commit that undoes the last one."},"The login works again, and the history stays complete."],
+ ["Remember: commit small, commit often, and you have a way back.","Follow for the next DevOps episode!"]]}
