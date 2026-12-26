@@ -22,7 +22,7 @@ export default {number:19,scenes:[
   const fs=[['cart.js',COL.green,-.52],['style.css',COL.cyan,.52]].map(([n,c,x],i)=>[add(file(n,c,{w:.9,h:.95,mark:1+i})),x]);
   add(label('Working folder',{h:.4,p:[1.45,1.85,.4]}));const a=add(chip('git add',COL.cyan,{h:.56,mono:true,p:[1.45,.85,.4]})),s=add(label('Staging area',{h:.4,p:[1.45,-.2,.4]})),c=add(chip('git commit',COL.green,{h:.56,mono:true,p:[1.45,-1.12,.4]})),m=add(label('History',{h:.4,p:[1.45,-1.85,.4]})),g=add(chip('"Fix cart total"',COL.purple,{h:.44,p:[1.45,-2.4,.4]}));
   const r1=add(arrow(COL.cyan,[-.02,.85,.5])),r2=add(arrow(COL.green,[-.02,-1.12,.5]));
-  return(u,{said})=>{const k=ease(said(1,1,.3)),q=ease(said(2,.9,.5));fs.forEach(([o,x],i)=>{const p=mix([-1.35+x*.8,2,.02+i*.08],[-1.35+x,.22,.1],k);o.position.set(p[0]*(1-q)-1.35*q,lerp(p[1],-1.85,q),p[2]);o.rotation.y=Math.sin(u*1.5+i)*.12;o.visible=q<.98;o.scale.setScalar(1-q*.75)});
+  return(u,{said})=>{const k=ease(said(1,1,.3)),q=ease(said(2,.9,.5));fs.forEach(([o,x],i)=>{const p=mix([-1.35+x,1.72,0],[-1.35+x,.22,0],k);p[2]=lerp(.75,.1,ease(ramp(k,.75,.17)));o.position.set(p[0]*(1-q)-1.35*q,lerp(p[1],-1.85,q),p[2]);o.rotation.y=Math.sin(u*1.5+i)*.07;o.visible=q<.98;o.scale.setScalar(.92*(1-q*.75))});
    show(nw,said(2,.4,1.2));show(a,said(1,.4));show(r1,said(1,.4));show(c,said(2,.4));show(r2,said(2,.4));show(g,said(2,.4,2.4));[r1,r2].forEach((o,i)=>o.position.y=[.85,-1.12][i]+Math.sin(u*5)*.06);fo.rotation.y=Math.sin(u)*.08}}},
 {title:'More than an undo button',cam:[[0,1.3,17.4,0,0,0],[.6,.5,16.4,0,0,0]],build({add}){
   const pe=add(person(COL.cyan,{p:[-2.5,2.05,.2],s:.62})),who=add(chip('Asha · Mon 10:42 · Fix cart total',COL.cyan,{h:.4,p:[.5,2.15,.4]}));
