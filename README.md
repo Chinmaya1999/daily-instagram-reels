@@ -3,6 +3,7 @@
 One 3D animated DevOps or cloud episode a day, with English voice, synced subtitles and original music.
 
 - `topics.md`: every episode, in order
+- `schedule.md`: the date and time of every episode
 - `queue.json`: what is ready and what is posted
 - `episodes/<NNN-slug>/`: narration, 3D scenes and caption of each episode
 - `studio/`: the 3D studio, voice, music, checks and posting

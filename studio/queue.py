@@ -1,6 +1,7 @@
 """The episode queue, kept in queue.json. Dates are Bengaluru time.
   queue.py next               next episode to build, and how many are ready
   queue.py ready <NNN> <mp4>  publish a built video on the "media" branch and mark it ready
+  queue.py plan               rewrite schedule.md
   queue.py post               post the lowest ready episode (at most one a day, once each)
   queue.py post --dry-run     every check, without posting
 "post" needs IG_USER_ID. The access token is added by the environment's network proxy and is never stored here."""
@@ -10,10 +11,20 @@ START='2026-12-29';NOW=dt.datetime.now(dt.timezone(dt.timedelta(hours=5,minutes=
 B='https://graph.facebook.com/v23.0';DRY='--dry-run' in sys.argv
 Q=json.load(open('queue.json')) if os.path.exists('queue.json') else {}
 T={int(a):b for a,b in re.findall(r'^(\d+)\. (.+)$',open('topics.md').read(),re.M)}
-def save():json.dump(dict(sorted(Q.items(),key=lambda x:int(x[0]))),open('queue.json','w'),indent=1,ensure_ascii=False);open('queue.json','a').write('\n')
+def plan():
+    # schedule.md: the real date of posted episodes, then one a day for the rest
+    used=any(v.get('date')==TODAY for v in Q.values()) or NOW.hour>=20
+    d=max(dt.date.fromisoformat(START),NOW.date()+dt.timedelta(days=used));rows=[]
+    for n in sorted(T):
+        q=Q.get(str(n),{});s=q.get('status','planned')
+        if q.get('date'):x=dt.date.fromisoformat(q['date'])
+        else:x=d;d+=dt.timedelta(days=1)
+        rows.append(f"| {x:%a %d %b %Y} | 7:07 PM | {n} | {T[n]} | {s} |")
+    open('schedule.md','w').write('# Posting schedule\n\nBengaluru time. This page updates itself. If a day is missed, the later dates move by one day.\n\n| Date | Time | Episode | Topic | Status |\n|---|---|---|---|---|\n'+'\n'.join(rows)+'\n')
+def save():json.dump(dict(sorted(Q.items(),key=lambda x:int(x[0]))),open('queue.json','w'),indent=1,ensure_ascii=False);open('queue.json','a').write('\n');plan()
 def git(*a):return subprocess.run(['git',*a],capture_output=True,text=True)
 def push(msg):
-    git('add','queue.json');c=git('commit','-m',msg)
+    git('add','queue.json','schedule.md');c=git('commit','-m',msg)
     if c.returncode:sys.exit('STOPPED: commit failed: '+c.stdout+c.stderr)
     for w in(0,3,8,20):
         time.sleep(w);git('pull','--rebase','origin','main')
@@ -46,7 +57,8 @@ def media(n,f):
     repo=re.search(r'([\w.-]+/[\w.-]+?)(\.git)?$',out('remote','get-url','origin'))[1]
     return f'https://raw.githubusercontent.com/{repo}/media/{n:03d}.mp4'
 cmd=sys.argv[1] if len(sys.argv)>1 else ''
-if cmd=='next':
+if cmd=='plan':plan();print('schedule.md updated')
+elif cmd=='next':
     n=next((k for k in sorted(T) if str(k) not in Q),None)
     print(f'ready: {ready()}\nposted: {sum(v["status"]=="posted" for v in Q.values())}\nnext to build: {n}. {T[n]}' if n else f'ready: {ready()}\nALL EPISODES ARE BUILT')
 elif cmd=='ready':

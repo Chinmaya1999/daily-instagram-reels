@@ -29,7 +29,7 @@ Everything is a function of time: no `Math.random`, `Date` or timers.
 - `studio/build.sh <dir>` takes about 4 minutes, so run it in the background. It must end with `OK` and `out/reel.mp4`. Never weaken a check to get past it.
 
 ## 5. Hand over
-Run `python3 studio/queue.py ready <N> out/reel.mp4`. It puts the video on the `media` branch, where Instagram can fetch it, and marks the episode ready. Then commit the episode with `queue.json` and push to `main` (pull with rebase first).
+Run `python3 studio/queue.py ready <N> out/reel.mp4`. It puts the video on the `media` branch, where Instagram can fetch it, and marks the episode ready. Then commit the episode with `queue.json` and `schedule.md` and push to `main` (pull with rebase first).
 
 # Posting
 `IG_USER_ID=... python3 studio/queue.py post`, once. It posts one episode, at most one a day, and records it. If it says `NOTHING POSTED` or `UNCLEAR`, report the message. Do not post in any other way.
