@@ -1,18 +1,13 @@
-# Daily Instagram Reels
+# Daily DevOps Reels
 
-Makes one animated Reel (vertical, under 1 minute, original music) from a topic list, checks it, and posts it with Instagram's official API.
+One 3D animated DevOps or cloud episode a day, with English voice, synced subtitles and original music.
 
-- `topics.md`: topics waiting to be made. The top one is next.
-- `posted.json`: what has been made, so no topic repeats.
-- `DAILY.md`: the steps for each day.
-- `lib/engine.js`: character, sky, text and transitions, shared by every Reel.
-- `reels/<date-slug>/`: one folder for each Reel (scenes, music settings, caption).
+- `topics.md`: every episode, in order
+- `queue.json`: what is ready and what is posted
+- `episodes/<NNN-slug>/`: narration, 3D scenes and caption of each episode
+- `studio/`: the 3D studio, voice, music, checks and posting
+- `DAILY.md`: the steps for building an episode
 
-Make a video: `scripts/build.sh reels/2026-12-26-morning-habits` writes `out/reel.mp4`.
+Make a video: `studio/build.sh episodes/018-reverse-proxy` writes `out/reel.mp4`.
 
-YgY4vg4Cr6s94kyKW6NZAYZCYwZBIBJh02JIBU1MzIDfz7AM1mkAbP7TMLqEtBHhQZDZD
-
-
-No token or password belongs in this repository. It is public.
-
-EAAW9dgZBsDsYBTQYLlr35d47RKkFMmBEAUu5ZAC2tq6yJGjwbfvCH9GE1wisMIHmAXurLyCQL3LATH4Y03YGeHYQfzQXWR2S73v34KDRsCGPpXZC3JP9ib6szPGwUUaKjns4z4h104pMXwWTMAZBIpWJaHZA7QZAHXovJb8vI9scUACpxGsdMx
+The voice is Kokoro (Apache 2.0). This repository is public: no token or password belongs in it.

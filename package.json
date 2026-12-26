@@ -1,1 +1,1 @@
-{"name":"daily-instagram-reels","private":true,"dependencies":{"@fontsource/baloo-2":"^5.0.0"}}
+{"name":"daily-instagram-reels","private":true,"dependencies":{"@fontsource/baloo-2":"^5.0.0","@fontsource/inter":"^6.0.0","@fontsource/jetbrains-mono":"^6.0.0","esbuild":"^0.24.2","three":"^0.170.0"}}

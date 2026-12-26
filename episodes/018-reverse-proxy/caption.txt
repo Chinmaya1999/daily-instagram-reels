@@ -1,0 +1,8 @@
+EPISODE 18: REVERSE PROXY – THE RECEPTIONIST FOR YOUR SERVERS
+
+One website can run on many servers. A reverse proxy takes every request, sends it to the right one and brings the answer back.
+
+Which one have you used: Nginx, HAProxy or Traefik? 👇
+Save this for later and follow for the next episode.
+
+#DevOps #AWS #CloudComputing #Linux #Docker #Kubernetes #DevOpsEngineer #CloudEngineer #TechEducation

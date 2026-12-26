@@ -1,0 +1,7 @@
+{"episode":18,"voice":"am_michael","speed":1.1,"scenes":[
+ ["One website, but three different servers behind it.","So how do users reach all of them through one address?"],
+ ["With a reverse proxy.","Think of it as a receptionist: it takes every request, passes it to the right server, and brings the answer back."],
+ ["It reads the path.",{"text":"/ goes to the frontend, /api to the backend, and /images to the image server.","say":"Slash goes to the front end, slash A P I to the back end, and slash images to the image server."}],
+ ["It can also hide your servers from the internet, share traffic between copies of your app, handle HTTPS, and cache content.","What it does depends on how you configure it."],
+ [{"text":"In Nginx, it takes just a few lines.","say":"In engine X, it takes just a few lines."},{"text":"Requests for /api are forwarded to your app on port 5000.","say":"Requests for slash A P I are forwarded to your app on port five thousand."},{"text":"The browser only ever talks to Nginx.","say":"The browser only ever talks to engine X."}],
+ ["Remember: one entry point, many backend services.","Follow for the next DevOps episode!"]]}
