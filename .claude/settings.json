@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(IG_USER_ID=17841410650447172 python3 studio/queue.py post)"
+    ]
+  }
+}
