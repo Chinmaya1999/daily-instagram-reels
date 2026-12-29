@@ -4,7 +4,7 @@ Bengaluru time. This page updates itself. If a day is missed, the later dates mo
 
 | Date | Time | Episode | Topic | Status |
 |---|---|---|---|---|
-| Tue 29 Dec 2026 | 7:07 PM | 18 | Reverse proxy: the receptionist | ready |
+| Tue 29 Dec 2026 | 7:07 PM | 18 | Reverse proxy: the receptionist | posting |
 | Wed 30 Dec 2026 | 7:07 PM | 19 | Git: save points for code | ready |
 | Thu 31 Dec 2026 | 7:07 PM | 20 | Branch, merge, pull request: working without breaking things | ready |
 | Fri 01 Jan 2027 | 7:07 PM | 21 | IaaS, PaaS, SaaS: the pizza example | planned |
