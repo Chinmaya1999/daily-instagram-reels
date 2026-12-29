@@ -27,9 +27,15 @@ def push(msg):
     git('add','queue.json','schedule.md');c=git('commit','-m',msg)
     if c.returncode:sys.exit('STOPPED: commit failed: '+c.stdout+c.stderr)
     for w in(0,3,8,20):
-        time.sleep(w);git('pull','--rebase','origin','main')
+        time.sleep(w)
+        if git('pull','--rebase','origin','main').returncode:git('rebase','--abort');continue
         if git('push','origin','HEAD:main').returncode==0:return True
     return False
+def mine(n,c):
+    # true only if the shared record on GitHub holds this run's own claim
+    if git('fetch','origin','main').returncode:return False
+    r=git('show','FETCH_HEAD:queue.json')
+    return r.returncode==0 and json.loads(r.stdout).get(str(n),{}).get('claim')==c
 def ready():return sorted(int(k) for k,v in Q.items() if v['status']=='ready')
 def api(path,**post):
     a=['curl','-sS','-m','45',f'{B}/{path}']
@@ -81,10 +87,12 @@ elif cmd=='post':
     old=[m for m in api(f'{U}/media?fields=caption,timestamp&limit=50')['data'] if re.search(rf'\bEPISODE {n}\b|\bEP[- ]?{n}\b',(m.get('caption') or '').upper())]
     if old:sys.exit(f"NOTHING POSTED: the account already has episode {n}, from {old[0]['timestamp']}")
     if DRY:print(f'dry run OK: would post episode {n}: {T[n]}');sys.exit()
-    q.update(status='posting',date=TODAY);save()
-    if not push(f'Start posting episode {n}'):sys.exit('NOTHING POSTED: could not push the claim')
+    c=os.urandom(8).hex();q.update(status='posting',date=TODAY,claim=c);save()
+    # a unique claim: if two runs start together, only one can win, and the other posts nothing
+    if not push(f'Start posting episode {n}') or not mine(n,c):
+        git('reset','--hard','HEAD~1');sys.exit('NOTHING POSTED: could not claim the episode, or another run already has it')
     def back(why):
-        q.update(status='ready');q.pop('date');save();push(f'Episode {n} was not posted');sys.exit('NOTHING POSTED: '+why)
+        q.update(status='ready');q.pop('date');q.pop('claim');save();push(f'Episode {n} was not posted');sys.exit('NOTHING POSTED: '+why)
     try:
         c=api(f'{U}/media',media_type='REELS',video_url=q['url'],caption=cap,share_to_feed='true')['id']
         for _ in range(72):
@@ -96,7 +104,7 @@ elif cmd=='post':
     try:i=api(f'{U}/media_publish',creation_id=c)['id']
     except RuntimeError as e:  # it may have gone out, so never try this episode again by itself
         q.update(status='unclear');save();push(f'Episode {n} needs a look');sys.exit(f'UNCLEAR: episode {n} may or may not be on the account. {e}')
-    q.update(status='posted',media_id=i);q.pop('url');save();ok=push(f'Posted episode {n}')
+    q.update(status='posted',media_id=i);q.pop('url');q.pop('claim');save();ok=push(f'Posted episode {n}')
     try:link=api(f'{i}?fields=permalink')['permalink']
     except RuntimeError:link='(link not available)'
     print(f'POSTED episode {n}: {T[n]} {link}\nstill ready: {ready()}'+('' if ok else '\nWARNING: the record was not pushed; push queue.json now'))
