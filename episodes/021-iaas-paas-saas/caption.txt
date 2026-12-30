@@ -1,0 +1,8 @@
+EPISODE 21: IAAS, PAAS, SAAS – THE PIZZA EXAMPLE
+
+IaaS rents you the kitchen, PaaS gives you a ready base, and SaaS delivers the finished pizza. More control usually means more work for you. In all three, you are still responsible for your own data and who can access it.
+
+Which one do you use most at work: IaaS, PaaS or SaaS? 👇
+Save this for later and follow for the next episode.
+
+#DevOps #AWS #CloudComputing #Linux #Docker #Kubernetes #DevOpsEngineer #CloudEngineer #TechEducation

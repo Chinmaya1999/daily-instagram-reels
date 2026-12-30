@@ -119,6 +119,25 @@ export function cone(color=COL.orange,{p,s=1}={}){const g=new THREE.Group();g.ad
 // A barrier across a road seen from the side. userData.open(k) lifts the arm.
 export function barrier({p,s=1,w=1.9}={}){const g=new THREE.Group(),a=new THREE.Group();g.add(at(box(.32,1.1,.32,.05,metal('#2b3f73')),[0,.55]));a.position.set(0,.92,.22);for(let i=0;i<8;i++)a.add(at(box(w/8,.14,.08,.015,glowMat(i%2?'#ffffff':COL.red,i%2?.9:1.2)),[-(i+.5)*w/8,0,0]));g.add(a);
  const l=[COL.red,COL.green].map(c=>g.add(at(new THREE.Mesh(new THREE.SphereGeometry(.13,20,14),glowMat(c,2)),[0,1.24,0])).children.at(-1));g.userData.open=k=>{a.rotation.z=-k*1.35;l[0].visible=k<.05;l[1].visible=k>=.05};g.userData.open(0);g.scale.setScalar(s);return at(g,p)}
+// ---------- food ----------
+const matte=(c,e=.04)=>new THREE.MeshStandardMaterial({color:c,metalness:0,roughness:.75,emissive:c,emissiveIntensity:e});
+// A pizza of 8 slices facing +z, radius 1. userData.base/sauce/cheese/top(k) add each layer from 0 to 1, userData.pull(i,k) slides slice i out.
+export function pizza({p,s=1}={}){const g=new THREE.Group(),A=Math.PI/4,S=[],F={base:[],sauce:[],cheese:[],top:[]},M=[matte('#9c5518'),matte('#8a1a0c'),matte('#cf8a1c'),matte('#8f120c'),matte('#1c6b2c')];
+ const wedge=(r,z,d,m)=>{const q=new THREE.Shape();q.moveTo(0,0);q.absarc(0,0,r,.012,A-.012,false);q.lineTo(0,0);return at(new THREE.Mesh(new THREE.ExtrudeGeometry(q,{depth:d,bevelEnabled:false,curveSegments:10}),m),[0,0,z])};
+ for(let i=0;i<8;i++){const o=new THREE.Group(),c=new THREE.Mesh(new THREE.TorusGeometry(.93,.085,10,10,A-.02),M[0]);c.position.z=.09;const b=new THREE.Group();b.add(wedge(.95,0,.09,M[0]),c);const sa=wedge(.86,.09,.03,M[1]),ch=wedge(.8-(i%3)*.02,.12,.03,M[2]);o.add(b,sa,ch);F.base.push(b);F.sauce.push(sa);F.cheese.push(ch);
+  [[.62,.25+(i%2)*.3,0],[.36,.5,0],[.68,.62-(i%2)*.4,1]].forEach(([r,a,l])=>{if(!l&&r<.5&&i%2)return;const t=new THREE.Mesh(l?new THREE.SphereGeometry(.07,12,8):new THREE.CylinderGeometry(.115,.115,.035,20),M[3+l]);l?t.scale.set(1,.55,.35):t.rotation.x=1.5708;const h=new THREE.Group();h.add(t);h.position.set(Math.cos(a)*r,Math.sin(a)*r,.165);o.add(h);F.top.push(h)});
+  o.rotation.z=i*A;g.add(o);S.push(o)}
+ for(const n of['base','sauce','cheese'])g.userData[n]=k=>F[n].forEach(m=>{const e=easeOut(clamp(k));m.visible=e>.01;m.scale.set(e||.001,e||.001,1)});
+ g.userData.top=k=>F.top.forEach((m,i)=>{const e=clamp(k*3-(i*7%20)/10);m.visible=e>0;m.position.z=.165+(1-easeOut(e))*.9});
+ g.userData.pull=(i,k)=>{const a=(i+.5)*A;S[i].position.set(Math.cos(a)*.45*k,Math.sin(a)*.45*k,.1*k)};g.scale.setScalar(s);return at(g,p)}
+export function oven({p,s=1}={}){const g=new THREE.Group(),f=[];g.add(box(2.3,2.2,1.3,.12,metal('#33467a',.4)),at(box(1.8,1.15,.06,.08,metal('#0a0f1f',.3)),[0,-.3,.65]),at(box(1.6,.95,.03,.06,glowMat('#ff7a1f',.75)),[0,-.3,.68]),at(box(1.5,.08,.1,.04,metal('#c9d6f5',.2)),[0,.42,.72]),at(box(2.1,.04,.03,.01,glowMat(COL.orange,1.6)),[0,1.02,.66]));
+ for(const y of[-.12,-.42])g.add(at(box(1.55,.03,.02,.008,metal('#0a0f1f')),[0,y,.71]));for(let i=0;i<5;i++){const c=new THREE.Mesh(new THREE.ConeGeometry(.1,.3,14),glowMat('#ffd166',1.3));c.position.set(-.56+i*.28,-.6,.7);g.add(c);f.push(c)}
+ for(let i=0;i<4;i++){const k=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,.1,20),metal('#c9d6f5',.25));k.rotation.x=1.5708;k.position.set(-.66+i*.44,.75,.68);g.add(k)}
+ g.userData.tick=t=>f.forEach((c,i)=>{const h=.8+.3*Math.sin(t*9+i*1.9);c.scale.y=h;c.position.y=-.75+.15*h});g.scale.setScalar(s);return at(g,p)}
+// A delivery box with a pizza inside, tilted towards the camera. userData.open(k) lifts the lid.
+export function pizzaBox({p,s=1}={}){const g=new THREE.Group(),b=new THREE.Group(),l=new THREE.Group(),m=matte('#8a5426'),m2=matte('#a3672f');b.rotation.x=.6;g.add(b);b.add(box(2.2,.08,2.2,.03,m));for(const d of[-1,1])b.add(at(box(2.2,.3,.06,.02,m),[0,.15,d*1.07]),at(box(.06,.3,2.2,.02,m),[d*1.07,.15,0]));
+ const z=pizza({s:.98});z.rotation.x=-1.5708;z.position.y=.05;b.add(z);l.position.set(0,.32,-1.08);l.add(at(box(2.24,.07,2.2,.03,m2),[0,0,1.1]));const r=new THREE.Mesh(new THREE.TorusGeometry(.6,.05,10,40),matte('#8a1a0c'));r.rotation.x=1.5708;r.position.set(0,.04,1.1);l.add(r);b.add(l);
+ g.userData.open=k=>{l.rotation.x=-k*1.9};g.userData.open(0);g.scale.setScalar(s);return at(g,p)}
 export const glow=glowMat,roundBox=box,metalMat=metal,place=at;
 // ---------- show / hide ----------
 export const show=(o,k)=>{const s=pop(k);o.visible=s>.002;if(o.isSprite){const b=o.userData.b0??=o.scale.clone();o.scale.set(b.x*Math.max(.001,s),b.y*Math.max(.001,s),1);return}o.scale.setScalar(Math.max(.001,s*(o.userData.s0??=o.scale.x||1)))};
