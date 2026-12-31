@@ -12,9 +12,11 @@
   "media_id": "18139484140665716"
  },
  "20": {
-  "status": "ready",
+  "status": "posting",
   "topic": "Branch, merge, pull request: working without breaking things",
-  "url": "https://raw.githubusercontent.com/Chinmaya1999/daily-instagram-reels/media/020.mp4"
+  "url": "https://raw.githubusercontent.com/Chinmaya1999/daily-instagram-reels/media/020.mp4",
+  "date": "2026-12-31",
+  "claim": "ec30468fa606c919"
  },
  "21": {
   "status": "ready",
