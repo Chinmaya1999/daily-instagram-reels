@@ -138,6 +138,16 @@ export function oven({p,s=1}={}){const g=new THREE.Group(),f=[];g.add(box(2.3,2.
 export function pizzaBox({p,s=1}={}){const g=new THREE.Group(),b=new THREE.Group(),l=new THREE.Group(),m=matte('#8a5426'),m2=matte('#a3672f');b.rotation.x=.6;g.add(b);b.add(box(2.2,.08,2.2,.03,m));for(const d of[-1,1])b.add(at(box(2.2,.3,.06,.02,m),[0,.15,d*1.07]),at(box(.06,.3,2.2,.02,m),[d*1.07,.15,0]));
  const z=pizza({s:.98});z.rotation.x=-1.5708;z.position.y=.05;b.add(z);l.position.set(0,.32,-1.08);l.add(at(box(2.24,.07,2.2,.03,m2),[0,0,1.1]));const r=new THREE.Mesh(new THREE.TorusGeometry(.6,.05,10,40),matte('#8a1a0c'));r.rotation.x=1.5708;r.position.set(0,.04,1.1);l.add(r);b.add(l);
  g.userData.open=k=>{l.rotation.x=-k*1.9};g.userData.open(0);g.scale.setScalar(s);return at(g,p)}
+// ---------- buildings (the foot is at the origin) ----------
+export function hotel({p,s=1,sign='HOTEL'}={}){const g=new THREE.Group(),W=[];g.add(at(box(1.6,2.5,1.1,.05,matte('#2b469c',.12)),[0,1.25]),at(box(1.76,.12,1.26,.03,matte('#7f93c4')),[0,2.52]),at(box(1.9,.1,1.4,.03,matte('#5b6fa5')),[0,.05]));
+ for(let y=0;y<4;y++)for(let x=0;x<4;x++){const w=at(box(.22,.28,.04,.015,glowMat('#ffc864',.85)),[-.54+x*.36,.86+y*.42,.56]);g.add(w,at(box(.28,.34,.03,.015,metal('#0c1530')),[-.54+x*.36,.86+y*.42,.55]));W.push(w)}
+ g.add(at(box(.46,.5,.05,.02,glowMat('#ffe1a0',.8)),[0,.35,.56]),at(box(.9,.07,.4,.02,matte('#8a1a0c')),[0,.66,.7]));
+ g.add(screen(1.25,.34,(q,w,h)=>{q.fillStyle='#1a0d2e';q.fillRect(0,0,w,h);q.font=`800 ${h*.72}px IN`;q.textAlign='center';q.textBaseline='middle';q.fillStyle='#ffd166';q.fillText(sign,w/2,h*.54)},{p:[0,2.82,.2],color:COL.orange}));
+ g.userData.tick=t=>W.forEach((w,i)=>w.visible=Math.sin(t*.9+i*2.3)>-.6);g.scale.setScalar(s);return at(g,p)}
+export function house({p,s=1}={}){const g=new THREE.Group(),r=new THREE.Shape([[-1,0],[1,0],[0,.78]].map(q=>new THREE.Vector2(...q))),f=new THREE.Mesh(new THREE.ExtrudeGeometry(r,{depth:1.4,bevelEnabled:false}),matte('#8a2a1c',.1));f.position.set(0,1.05,-.7);
+ g.add(at(box(1.65,1.1,1.15,.03,matte('#a9835a',.1)),[0,.55]),f,at(box(.24,.6,.24,.02,matte('#7a4a34')),[.5,1.6,-.2]),at(box(.36,.66,.05,.02,matte('#4a2a18')),[0,.35,.59]),at(new THREE.Mesh(new THREE.SphereGeometry(.03,10,8),glowMat('#ffd166',1.5)),[.11,.34,.63]));
+ for(const x of[-.53,.53])g.add(at(box(.36,.36,.04,.015,glowMat('#ffc864',.85)),[x,.6,.585]),at(box(.03,.36,.03,.005,matte('#4a2a18')),[x,.6,.61]),at(box(.36,.03,.03,.005,matte('#4a2a18')),[x,.6,.61]));
+ g.scale.setScalar(s);return at(g,p)}
 export const glow=glowMat,roundBox=box,metalMat=metal,place=at;
 // ---------- show / hide ----------
 export const show=(o,k)=>{const s=pop(k);o.visible=s>.002;if(o.isSprite){const b=o.userData.b0??=o.scale.clone();o.scale.set(b.x*Math.max(.001,s),b.y*Math.max(.001,s),1);return}o.scale.setScalar(Math.max(.001,s*(o.userData.s0??=o.scale.x||1)))};

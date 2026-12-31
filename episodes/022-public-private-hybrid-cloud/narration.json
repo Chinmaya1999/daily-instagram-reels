@@ -1,0 +1,7 @@
+{"episode":22,"voice":"am_michael","speed":1.1,"scenes":[
+ ["Would you rather stay in a hotel, or own a house?","Companies ask the same question about their servers."],
+ ["The public cloud is the hotel.","A private cloud is your own house.","And hybrid cloud uses both."],
+ ["In a public cloud, many companies share the hardware, but stay separated.","A private cloud serves one company only.","Hybrid links the two, usually over a secure connection."],
+ ["Public starts fast, and you pay for what you use.","Private gives more control, but you plan the capacity.","Hybrid gives you both, but it is harder to run."],
+ [{"text":"A shop can keep customer records on its own servers, and run its website on AWS.","say":"A shop can keep customer records on its own servers, and run its website on A W S."},{"text":"This command creates the VPN connection between them.","say":"This command creates the V P N connection between them."},"On a busy sale day, only the public side grows."],
+ ["Remember: rent the hotel, own the house, or connect both.","Follow for the next DevOps episode!"]]}

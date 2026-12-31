@@ -1,0 +1,8 @@
+EPISODE 22: PUBLIC, PRIVATE, HYBRID CLOUD – HOTEL, HOUSE, OR BOTH
+
+Public cloud is like a hotel: you rent a room and pay for what you use. Private cloud is like your own house: more control, but the capacity is yours to plan. Hybrid cloud connects the two, so each app can run where it fits best.
+
+What does your company use: public, private or hybrid? 👇
+Save this for later and follow for the next episode.
+
+#DevOps #AWS #CloudComputing #Linux #Docker #Kubernetes #DevOpsEngineer #CloudEngineer #TechEducation
