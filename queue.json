@@ -18,9 +18,11 @@
   "media_id": "17992973690886457"
  },
  "21": {
-  "status": "ready",
+  "status": "posting",
   "topic": "IaaS, PaaS, SaaS: the pizza example",
-  "url": "https://raw.githubusercontent.com/Chinmaya1999/daily-instagram-reels/media/021.mp4"
+  "url": "https://raw.githubusercontent.com/Chinmaya1999/daily-instagram-reels/media/021.mp4",
+  "date": "2027-01-01",
+  "claim": "65e52dec3e2b5a2e"
  },
  "22": {
   "status": "ready",
