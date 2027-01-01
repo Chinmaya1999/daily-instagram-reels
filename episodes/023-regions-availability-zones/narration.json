@@ -1,0 +1,7 @@
+{"episode":23,"voice":"am_michael","speed":1.1,"scenes":[
+ ["The power fails in one data center.","So why does the app stay online?"],
+ ["Because it runs in more than one Availability Zone.","Think of a Region as a city, and zones as neighborhoods, each with its own power."],
+ ["Each zone has one or more data centers, joined by fast private links.","A load balancer sends users to healthy servers in each zone.","If one zone goes down, traffic moves to the others."],
+ ["Use several zones to survive a data center failure.","Add a second Region for bigger disasters, or for users far away.","But that can add cost and delay."],
+ ["This command lists the zones in the Mumbai Region.","Start your servers in at least two of them.",{"text":"RDS Multi-AZ can keep a standby database in another zone.","say":"R D S multi A Z can keep a standby database in another zone."}],
+ ["Remember: never keep all your eggs in one data center.","Follow for the next DevOps episode!"]]}

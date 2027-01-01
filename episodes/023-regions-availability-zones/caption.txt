@@ -1,0 +1,8 @@
+EPISODE 23: REGIONS AND AVAILABILITY ZONES – WHY ONE DATA CENTER ISN'T ENOUGH
+
+A Region is a geographic area. Inside it are separate Availability Zones, each with one or more data centers and its own power and network. Run your app in at least two zones, and one failure does not have to take it offline.
+
+How many zones does your production app run in? 👇
+Save this for later and follow for the next episode.
+
+#DevOps #AWS #CloudComputing #Linux #Docker #Kubernetes #DevOpsEngineer #CloudEngineer #TechEducation
