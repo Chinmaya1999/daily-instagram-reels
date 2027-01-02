@@ -1,0 +1,8 @@
+EPISODE 24: SHARED RESPONSIBILITY – WHO SECURES WHAT
+
+The cloud provider protects the buildings, hardware and network. You protect your data, your users' access and your settings. The exact line depends on the service: with EC2 you patch the operating system, with Lambda you don't.
+
+When did you last check who has access to your cloud account? 👇
+Save this for later and follow for the next episode.
+
+#DevOps #AWS #CloudComputing #Linux #Docker #Kubernetes #DevOpsEngineer #CloudEngineer #TechEducation

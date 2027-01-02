@@ -1,0 +1,7 @@
+{"episode":24,"voice":"am_michael","speed":1.1,"scenes":[
+ ["Your files leak from the cloud. Who is to blame?","It may not be the cloud provider."],
+ ["It's called the shared responsibility model.","Think of a rented apartment: the owner secures the building, but you lock your own door."],
+ [{"text":"AWS secures the cloud itself: buildings, hardware, and the network.","say":"A W S secures the cloud itself: buildings, hardware, and the network."},"You secure what you put in it: your data, who has access, and your settings."],
+ ["The line moves with the service.",{"text":"On EC2, you also patch the operating system.","say":"On E C 2, you also patch the operating system."},{"text":"On Lambda, AWS does that, but your code and permissions are still yours.","say":"On Lambda, A W S does that, but your code and permissions are still yours."}],
+ [{"text":"So check your side. This command shows if public access to an S3 bucket is blocked.","say":"So check your side. This command shows if public access to an S 3 bucket is blocked."},{"text":"And turn on MFA, so a stolen password is not enough.","say":"And turn on M F A, so a stolen password is not enough."}],
+ [{"text":"Remember: AWS secures the cloud. You secure what's in it.","say":"Remember: A W S secures the cloud. You secure what's in it."},"Follow for the next DevOps episode!"]]}
