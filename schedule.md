@@ -8,7 +8,7 @@ Bengaluru time. This page updates itself. If a day is missed, the later dates mo
 | Wed 30 Dec 2026 | 7:07 PM | 19 | Git: save points for code | posted |
 | Thu 31 Dec 2026 | 7:07 PM | 20 | Branch, merge, pull request: working without breaking things | posted |
 | Fri 01 Jan 2027 | 7:07 PM | 21 | IaaS, PaaS, SaaS: the pizza example | posted |
-| Sat 02 Jan 2027 | 7:07 PM | 22 | Public, private, hybrid cloud: hotel, house, both | ready |
+| Sat 02 Jan 2027 | 7:07 PM | 22 | Public, private, hybrid cloud: hotel, house, both | posting |
 | Sun 03 Jan 2027 | 7:07 PM | 23 | Regions and Availability Zones: why one data centre isn't enough | ready |
 | Mon 04 Jan 2027 | 7:07 PM | 24 | Shared responsibility: who secures what | ready |
 | Tue 05 Jan 2027 | 7:07 PM | 25 | Virtual machine (EC2): one computer split into many | planned |
